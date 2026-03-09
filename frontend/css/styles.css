@@ -1,0 +1,561 @@
+/* ================= RESET ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:radial-gradient(circle at top,#0f2027,#0a0f1c 70%);
+color:white;
+min-height:100vh;
+}
+
+
+/* ================= LOGO ================= */
+
+header{
+display:flex;
+justify-content:center;
+padding:40px;
+}
+
+.logo img{
+width:520px;
+}
+
+
+
+/* ================= BOTONES FLOTANTES ================= */
+
+.cart,
+.search-btn{
+
+position:fixed;
+right:40px;
+
+width:70px;
+height:70px;
+
+border-radius:50%;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+cursor:pointer;
+
+z-index:999;
+
+transition:all .35s ease;
+
+animation:floatButton 3s ease-in-out infinite;
+
+}
+
+@keyframes floatButton{
+
+0%{transform:translateY(0px);}
+50%{transform:translateY(-8px);}
+100%{transform:translateY(0px);}
+
+}
+
+
+
+/* ================= CARRITO ================= */
+
+.cart{
+
+top:120px;
+
+background:linear-gradient(135deg,#0066ff,#00d0ff);
+
+box-shadow:0 0 25px rgba(0,170,255,0.7);
+
+}
+
+.cart:hover{
+
+transform:scale(1.15);
+
+box-shadow:0 0 35px rgba(0,255,255,0.9);
+
+}
+
+.cart-icon{
+font-size:30px;
+}
+
+
+
+/* ================= CONTADOR ================= */
+
+#cart-count{
+
+position:absolute;
+
+top:-6px;
+right:-6px;
+
+width:26px;
+height:26px;
+
+background:#ff2e2e;
+
+color:white;
+
+border-radius:50%;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:13px;
+font-weight:bold;
+
+box-shadow:0 0 10px rgba(255,0,0,0.9);
+
+display:none;
+
+}
+
+
+
+/* ================= LUPA ================= */
+
+.search-btn{
+
+top:210px;
+
+background:linear-gradient(135deg,#0066ff,#00d0ff);
+
+box-shadow:0 0 25px rgba(0,170,255,0.7);
+
+font-size:26px;
+
+}
+
+.search-btn:hover{
+
+transform:scale(1.15);
+
+box-shadow:0 0 35px rgba(0,255,255,0.9);
+
+}
+
+.search-icon{
+font-size:28px;
+color:white;
+}
+
+
+
+/* ================= BUSCADOR ================= */
+
+.search-popup{
+
+position:fixed;
+
+right:120px;
+top:210px;
+
+width:360px;
+
+background:rgba(15,18,35,0.95);
+
+border-radius:16px;
+
+box-shadow:0 0 35px rgba(0,170,255,0.5);
+
+padding:18px;
+
+display:none;
+
+z-index:1000;
+
+backdrop-filter:blur(12px);
+
+animation:searchOpen .35s ease;
+
+}
+
+@keyframes searchOpen{
+
+0%{
+opacity:0;
+transform:scale(.8);
+}
+
+100%{
+opacity:1;
+transform:scale(1);
+}
+
+}
+
+
+
+/* INPUT BUSCADOR */
+
+.search-popup input{
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+border-radius:10px;
+
+outline:none;
+
+margin-bottom:14px;
+
+font-size:15px;
+
+background:#eaeaea;
+
+}
+
+
+
+/* ================= RESULTADOS BUSCADOR ================= */
+
+.search-result{
+
+display:flex;
+align-items:center;
+
+gap:12px;
+
+padding:12px;
+
+border-radius:12px;
+
+margin-bottom:10px;
+
+background:rgba(255,255,255,0.05);
+
+transition:.25s;
+
+cursor:pointer;
+
+}
+
+.search-result:hover{
+
+transform:scale(1.05);
+
+background:rgba(0,170,255,0.15);
+
+box-shadow:0 0 15px rgba(0,170,255,0.7);
+
+}
+
+.search-result img{
+
+width:55px;
+height:75px;
+
+border-radius:8px;
+
+}
+
+.search-info{
+display:flex;
+flex-direction:column;
+}
+
+.search-title{
+font-weight:bold;
+font-size:15px;
+}
+
+.search-price{
+color:#00d9ff;
+font-size:14px;
+}
+
+
+
+/* BOTON BUSCADOR */
+
+.search-add-btn{
+
+margin-left:auto;
+
+background:linear-gradient(135deg,#ffd400,#ffb300);
+
+border:none;
+
+border-radius:8px;
+
+padding:8px 12px;
+
+cursor:pointer;
+
+font-size:18px;
+
+transition:.2s;
+
+}
+
+.search-add-btn:hover{
+
+transform:scale(1.2);
+
+box-shadow:0 0 12px rgba(255,212,0,0.9);
+
+}
+
+
+
+/* ================= SLIDER BANNER ================= */
+
+.banner-slider{
+
+display:flex;
+justify-content:center;
+
+padding:40px 0;
+
+}
+
+.slides{
+
+position:relative;
+
+width:75%;
+height:340px;
+
+border-radius:25px;
+
+overflow:hidden;
+
+box-shadow:
+0 20px 50px rgba(0,0,0,0.8),
+0 0 30px rgba(0,170,255,0.3);
+
+}
+
+.slide{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+opacity:0;
+
+transition:opacity .8s ease;
+
+}
+
+.slide.active{
+
+opacity:1;
+
+}
+
+.slide img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+filter:brightness(.75);
+
+}
+
+.banner-info{
+
+position:absolute;
+
+bottom:35px;
+left:40px;
+
+color:white;
+
+}
+
+.banner-info h2{
+
+font-size:36px;
+margin-bottom:8px;
+
+}
+
+.banner-info p{
+
+font-size:18px;
+color:#d6ecff;
+
+}
+
+
+
+/* ================= CATEGORIAS ================= */
+
+.categories{
+display:flex;
+justify-content:center;
+gap:10px;
+margin:60px;
+flex-wrap:wrap;
+}
+
+.category-icon{
+width:300px;
+transition:0.3s;
+cursor:pointer;
+}
+
+.category-icon:hover{
+transform:scale(1.15);
+filter:drop-shadow(0 0 20px yellow);
+}
+
+
+
+/* ================= GAME CARDS ================= */
+
+.games-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:40px;
+padding:40px;
+}
+
+.game-card{
+
+background:rgba(255,255,255,0.05);
+
+backdrop-filter:blur(14px);
+
+border-radius:22px;
+
+padding:24px;
+
+width:280px;
+
+text-align:center;
+
+border:1px solid rgba(255,255,255,0.08);
+
+transition:.35s;
+
+box-shadow:
+0 8px 25px rgba(0,0,0,0.5),
+0 0 15px rgba(0,170,255,0.15);
+
+}
+
+.game-card:hover{
+
+transform:translateY(-10px) scale(1.04);
+
+box-shadow:
+0 12px 40px rgba(0,0,0,0.7),
+0 0 30px rgba(0,200,255,0.7);
+
+}
+
+.game-card img{
+width:100%;
+border-radius:16px;
+margin-bottom:12px;
+transition:transform .4s;
+}
+
+.game-card:hover img{
+transform:scale(1.08);
+}
+
+.game-card h3{
+margin-top:5px;
+font-size:18px;
+}
+
+.game-card p{
+color:#00e1ff;
+font-weight:700;
+font-size:17px;
+margin:12px 0;
+}
+
+
+
+/* ================= BOTONES ================= */
+
+.game-card button{
+
+background:linear-gradient(135deg,#ffd400,#ffb300);
+
+border:none;
+
+padding:12px 20px;
+
+border-radius:25px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+transition:.25s;
+
+}
+
+.game-card button:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 0 15px rgba(255,212,0,0.9);
+
+}
+
+.game-card button:disabled{
+
+background:#666;
+color:white;
+cursor:not-allowed;
+
+}
+
+
+
+/* ================= VER MAS ================= */
+
+.ver-mas-btn{
+
+display:block;
+
+margin:40px auto;
+
+background:linear-gradient(135deg,#ffd400,#ffb300);
+
+padding:14px 30px;
+
+border-radius:30px;
+
+border:none;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+.ver-mas-btn:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 0 18px rgba(255,212,0,0.9);
+
+}

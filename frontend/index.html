@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <title>Panda Store</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        <img src="img/log.png" alt="Panda Store Logo">
+    </div>
+
+</header>
+
+
+
+<!-- ================= CARRITO ================= -->
+
+<div class="cart" onclick="goToCheckout()">
+
+    <span class="cart-icon">🛒</span>
+    <span id="cart-count">0</span>
+
+</div>
+
+
+
+<!-- ================= LUPA ================= -->
+
+<div class="search-btn" onclick="toggleSearch()">
+
+    <span class="search-icon">🔍</span>
+
+</div>
+
+
+
+<!-- ================= BUSCADOR ================= -->
+
+<div class="search-popup" id="searchPopup">
+
+    <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar juego..."
+            autocomplete="off"
+            onkeyup="buscarJuego()">
+
+    <div id="searchResults"></div>
+
+</div>
+
+
+
+<!-- ================= SLIDER DESTACADOS ================= -->
+
+<section class="banner-slider">
+
+    <div class="slides">
+
+
+        <div class="slide active">
+
+            <img src="img/fortnite-banner.jpg">
+
+            <div class="banner-info">
+                <h2>Fortnite</h2>
+                <p>Batallas épicas y eventos en vivo</p>
+            </div>
+
+        </div>
+
+
+
+        <div class="slide">
+
+            <img src="img/need-banner.jpg">
+
+            <div class="banner-info">
+                <h2>Need For Speed</h2>
+                <p>Carreras callejeras sin límites</p>
+            </div>
+
+        </div>
+
+
+
+        <div class="slide">
+
+            <img src="img/Cuphead-Banner.webp">
+
+            <div class="banner-info">
+                <h2>Cuphead</h2>
+                <p>Acción clásica con estilo retro</p>
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= CATEGORIAS ================= -->
+
+<section class="categories">
+
+    <div class="category-btn active" data-category="all">
+        <img src="img/todos.png" class="category-icon">
+    </div>
+
+    <div class="category-btn" data-category="accion">
+        <img src="img/accion.png" class="category-icon">
+    </div>
+
+    <div class="category-btn" data-category="aventura">
+        <img src="img/aventura.png" class="category-icon">
+    </div>
+
+    <div class="category-btn" data-category="simulacion">
+        <img src="img/simulacion.png" class="category-icon">
+    </div>
+
+    <div class="category-btn" data-category="deportes">
+        <img src="img/osodeportes.png" class="category-icon">
+    </div>
+
+</section>
+
+
+
+<!-- ================= JUEGOS ================= -->
+
+<section class="games-container">
+
+
+    <div class="game-card" data-category="accion">
+
+        <img src="img/miles.webp">
+
+        <h3>Spider-Man Miles Morales</h3>
+
+        <p>$72.900</p>
+
+        <button onclick="addToCart('Spider-Man Miles Morales',72900,'img/miles.webp',this)">
+            🛒 Agregar al carrito
+        </button>
+
+    </div>
+
+
+
+    <div class="game-card" data-category="aventura">
+
+        <img src="img/crash.jpg">
+
+        <h3>Crash Bandicoot 4</h3>
+
+        <p>$165.000</p>
+
+        <button onclick="addToCart('Crash Bandicoot 4',165000,'img/crash.jpg',this)">
+            🛒 Agregar al carrito
+        </button>
+
+    </div>
+
+
+
+    <div class="game-card" data-category="simulacion">
+
+        <img src="img/turismo.webp">
+
+        <h3>Gran Turismo 7</h3>
+
+        <p>$120.000</p>
+
+        <button onclick="addToCart('Gran Turismo 7',120000,'img/turismo.webp',this)">
+            🛒 Agregar al carrito
+        </button>
+
+    </div>
+
+
+
+    <div class="game-card" data-category="deportes">
+
+        <img src="img/fc26.jpg">
+
+        <h3>EA Sports FC 26</h3>
+
+        <p>$239.000</p>
+
+        <button onclick="addToCart('EA Sports FC 26',239000,'img/fc26.jpg',this)">
+            🛒 Agregar al carrito
+        </button>
+
+    </div>
+
+
+
+    <div class="game-card" data-category="accion">
+
+        <img src="img/gta.webp">
+
+        <h3>Grand Theft Auto V</h3>
+
+        <p>$119.000</p>
+
+        <button onclick="addToCart('Grand Theft Auto V',119000,'img/gta.webp',this)">
+            🛒 Agregar al carrito
+        </button>
+
+    </div>
+
+
+
+    <div class="game-card" data-category="aventura">
+
+        <img src="img/god.jpg">
+
+        <h3>God Of War Ragnarök</h3>
+
+        <p>$229.000</p>
+
+        <button onclick="addToCart('God Of War Ragnarök',229000,'img/god.jpg',this)">
+            🛒 Agregar al carrito
+        </button>
+
+    </div>
+
+
+
+    <div class="game-card" data-category="accion">
+
+        <img src="img/call.jpg">
+
+        <h3>Call of Duty</h3>
+
+        <p>$249.000</p>
+
+        <button onclick="addToCart('Call of Duty',249000,'img/call.jpg',this)">
+            🛒 Agregar al carrito
+        </button>
+
+    </div>
+
+
+
+    <div class="game-card" data-category="accion">
+
+        <img src="img/dbz.webp">
+
+        <h3>Dragon Ball Sparking Zero</h3>
+
+        <p>$259.000</p>
+
+        <button onclick="addToCart('Dragon Ball Sparking Zero',259000,'img/dbz.webp',this)">
+            🛒 Agregar al carrito
+        </button>
+
+    </div>
+
+
+
+    <div class="game-card" data-category="deportes">
+
+        <img src="img/f1.jpg">
+
+        <h3>F1 25</h3>
+
+        <p>$229.000</p>
+
+        <button onclick="addToCart('F1 25',229000,'img/f1.jpg',this)">
+            🛒 Agregar al carrito
+        </button>
+
+    </div>
+
+
+
+    <div class="game-card" data-category="deportes">
+
+        <img src="img/nba.jpg">
+
+        <h3>NBA 2K24</h3>
+
+        <p>$198.000</p>
+
+        <button onclick="addToCart('NBA 2K24',198000,'img/nba.jpg',this)">
+            🛒 Agregar al carrito
+        </button>
+
+    </div>
+
+
+</section>
+
+
+
+<button id="verMasBtn" class="ver-mas-btn">
+    Ver más juegos
+</button>
+
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
